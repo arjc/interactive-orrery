@@ -31,7 +31,7 @@ export let solarPlanets = [
   {
     id: 1,
     name: "Mercury",
-    col: "#B1B1B1", // BIBI KUTTY REFERENCE
+    col: "#B1B1B1", // BIBI KUTTY
     au: 0.387,
     orbitalPeriodDays: 88.0,
     rau: 0.0000185,
