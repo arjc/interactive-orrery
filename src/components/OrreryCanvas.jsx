@@ -1,4 +1,5 @@
-import { Canvas } from "@react-three/fiber"
+import { useEffect, useRef } from "react"
+import { Canvas, useFrame } from "@react-three/fiber"
 import { Html, Line, Sphere, OrbitControls } from "@react-three/drei"
 import { solarPlanets } from "../constants/planets"
 
@@ -12,8 +13,45 @@ function RenderRadialRadialPath({ rad, col = "#fff" }) {
     return <Line points={points} color={col} lineWidth={0.25} transparent opacity={1} />
 }
 
+function OrbitingPlanet({ planet, isOrbitVisible, isLabelVisible, simulationSpeed }) {
+    const orbitRef = useRef()
 
-const OrreryCanvas = ({ isOrbitVisible, isLabelVisible }) => {
+
+    // =================================
+    useFrame((_, delta) => {
+        orbitRef.current.rotation.y += delta * simulationSpeed * (2 * Math.PI / 60) * (365.2 / planet.orbitalPeriodDays)
+    })
+    // =================================
+
+    const distance = planet.au * 14.96
+    return (
+        <group>
+            {isOrbitVisible && <RenderRadialRadialPath rad={distance} col={planet.col} />}
+            <group ref={orbitRef}>
+                {isLabelVisible &&
+                    <Html position={[distance, 0, 0]} zIndexRange={[0, 0]}>
+                        <span className="bg-gray-900 font-mono px-2 text-[0.75rem]" style={{ color: planet.col }}>{planet.name}</span>
+                    </Html>
+                }
+                <Sphere args={[planet.rau * 1496, 32, 32]} position={[distance, 0, 0]}>
+                    <meshStandardMaterial color={planet.col} />
+                </Sphere>
+            </group>
+        </group>
+    )
+}
+
+const OrreryCanvas = ({ isOrbitVisible, isLabelVisible, simulationSpeed, resetCamera }) => {
+    const controlsRef = useRef()
+
+    useEffect(() => {
+        const controls = controlsRef.current
+        if (!resetCamera || !controls) return
+
+        controls.target.set(0, 0, 0)
+        controls.object.position.set(-120, 40, 50)
+        controls.update()
+    }, [resetCamera])
 
     
     return (
@@ -44,19 +82,15 @@ const OrreryCanvas = ({ isOrbitVisible, isLabelVisible }) => {
             </Sphere>
 
             {[...solarPlanets].reverse().map((planet) => (
-                <group key={planet.id}>
-                    {isOrbitVisible && <RenderRadialRadialPath rad={planet.au * 14.96} col={planet.col} />}
-                    {isLabelVisible &&
-                        <Html position={[planet.au * 14.96, 0, 0]} zIndexRange={[0, 0]}>
-                            <span className="bg-gray-900 font-mono px-2 text-[0.75rem]" style={{ color: planet.col }}>{planet.name}</span>
-                        </Html>
-                    }
-                    <Sphere args={[planet.rau * 1496, 32, 32]} position={[planet.au * 14.96, 0, 0]}>
-                        <meshStandardMaterial color={planet.col} />
-                    </Sphere>
-                </group>
+                <OrbitingPlanet
+                    key={planet.id}
+                    planet={planet}
+                    isOrbitVisible={isOrbitVisible}
+                    isLabelVisible={isLabelVisible}
+                    simulationSpeed={simulationSpeed}
+                />
             ))}
-            <OrbitControls minDistance={0.1} maxDistance={1000} />
+            <OrbitControls ref={controlsRef} minDistance={0.1} maxDistance={1000} />
         </Canvas>
     )
 }

@@ -1,6 +1,6 @@
 import tharakam from "/transparent/title.png"
 
-const ControlPanel = ({ showOverlay, toggleOrbit, isOrbitVisible, toggleLabel, isLabelVisible, resetView }) => {
+const ControlPanel = ({ showOverlay, toggleOrbit, isOrbitVisible, toggleLabel, isLabelVisible, resetView, simulationSpeed, setSimulationSpeed }) => {
 
     return (
         <div className="text-white fixed w-screen max-h-[30vh] text-[0.6em] md:text-[1em] md:max-h-screen md:w-auto bottom-0 md:top-0 left-0 
@@ -13,7 +13,7 @@ const ControlPanel = ({ showOverlay, toggleOrbit, isOrbitVisible, toggleLabel, i
             {/* <span className="h-30"></span> */}
             <div className="flex md:flex-col flex-wrap items-center justify-center md:gap-5">
                 <span className="button button-sm w-30 md:w-40" onClick={showOverlay}>Home</span>
-                <span className="button button-sm w-30 md:w-40" onClick={resetView}>Reset (WIP)</span>
+                <span className="button button-sm w-30 md:w-40" onClick={resetView}>View Reset</span>
                 <div className="flex flex-col">
                     <div className="w-30 md:w-50 flex items-center justify-evenly" onClick={toggleLabel}>
                         <label className={`${isLabelVisible && 'active'} indicator`}></label>
@@ -31,10 +31,18 @@ const ControlPanel = ({ showOverlay, toggleOrbit, isOrbitVisible, toggleLabel, i
 
                 <div className="flex flex-col gap-1 border p-3 w-40 text-sm">
                     <div className="leading-[0.8em]">
-                        Simulation Speed:-
-                        <span className="opacity-50 text-[0.7em]">(WIP)</span>
+                        Simulation Speed: {simulationSpeed.toFixed(1)}x
                     </div>
-                    <input type="range" className="range pr-6 accent-white" />
+                    <input
+                        type="range"
+                        className="range pr-6 accent-white"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        value={simulationSpeed}
+                        aria-label="Simulation speed"
+                        onChange={(event) => setSimulationSpeed(Number(event.target.value))}
+                    />
                 </div>
             </div>
             <span className="font-mono opacity-75 md:hidden ">Drag to move around the canvas using your fingers to pan. Use two fingers to zoom or move.</span>

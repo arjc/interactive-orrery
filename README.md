@@ -1,4 +1,4 @@
-![Tharakam Title](https://github.com/arjc/interactive-orrery/blob/main/public/transparent/title.png)
+![Tharakam](https://github.com/arjc/interactive-orrery/blob/main/public/transparent/title.png)
 
 # THARAKAM - Neo NEOs and Solar Orrery 2026
 
@@ -39,29 +39,79 @@ This is a remake of the [project](https://www.github.com/nosebyte/nosebyte.githu
 
 # Dependancies
 
-## tailwind@vite
-
-## three.js@vite
-## three.js/fiber
-## three.js/drei
-
-## gsap
+`tailwind@vite`
+`three.js@vite`
+`three.js/fiber`
+`three.js/drei`
+`gsap`
 
 # ThreeJs Setup
 
-## Scene, Camera, Renderer
-Documentation pending...
+```
+import { Canvas } from '@react-three/fiber'
+import { OrbitControls } from '@react-three/drei'
 
-## Camera Controls 
-Documentation pending...
+function Scene() {
+    return (
+        <Canvas camera={{ position: [0, 0, 12], fov: 45 }}>
+            <color attach="background" args={['#000000']} />
+            <ambientLight intensity={0.5} />
+            <pointLight position={[0, 0, 0]} intensity={2} />
+
+            {/* A shape is a mesh made from geometry and a material. */}
+            <mesh>
+                <sphereGeometry args={[1, 32, 32]} />
+                <meshStandardMaterial color="#ffd700" />
+            </mesh>
+            <mesh position={[3, 0, 0]}>
+                <sphereGeometry args={[0.4, 32, 32]} />
+                <meshStandardMaterial color="#3b82f6" />
+            </mesh>
+
+            <OrbitControls enableDamping />
+        </Canvas>
+    )
+}
+
+export default Scene
+```
+
+
+### Scene, Camera, Renderer
+
+```
+<Canvas
+    camera={{ position: [0, 0, 40], fov: 45, near: 0.1, far: 1000 }}
+    dpr={[1, 2]}
+    gl={{ antialias: true }}
+>
+    <color attach="background" args={["#000000"]} />
+</Canvas>
+```
+
+### Camera Controls
+
+```
+import { OrbitControls } from '@react-three/drei'
+
+<OrbitControls
+    enablePan={true}
+    enableZoom={true}
+    enableRotate={true}
+    dampingFactor={0.05}
+    enableDamping={true}
+/>
+```
 
 # Planet, Orbit and Lighting 
 
-## Planet creation
+### Planet creation
 
 I have stored all the data of each planets in the `src/constants/planet.js` file.
 
 Each planets object is stored in an array named solar planets.
+
+Orbital periods use NASA's [Planetary Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/); one simulated Earth year takes 60 seconds. Orbits remain circular and coplanar.
 
 The planet array is mapped from bottom to top to a non-deconstructed object called planet, and contain data within a group to render their Spherical Mesh, Html Label and Orbit component.
 
@@ -87,7 +137,7 @@ react states changes.
 
 ```
 
-## Planet orbit creation
+### Planet orbit creation
 
 There isn't a single mesh to create a ring or torus like in blender...
 
@@ -111,20 +161,35 @@ const renOrbitPath = ({ rad, col = "#fff" }) => {
     return <Line points={points} color={col} lineWidth={0.25} transparent opacity={1} />
 }
 ```
-## Planet Label
+### Planet Label
 ThreeJs drei has an `&lt;HTML /&gt;` component which allows the canvas to render two dimensional html to the canvas.
 
 It's position can be fixed on the 3d canvas and it'll show the HTML's orthographic projection on the screen.
 
+### Planetary movement
+
+Each planet has an `orbitalPeriodDays` value from the factsheet. 
+
+In React Three Fiber, `useFrame` runs on every rendered frame and provides `delta`, the time since the last frame. 
+
+```
+useFrame((_, delta) => {
+  orbitRef.current.rotation.y += delta * simulationSpeed
+    * (2 * Math.PI / 60) * (365.2 / planet.orbitalPeriodDays)
+})
+```
+
+The planet is placed away from the group's center, so rotating the group moves it around the Sun; its label moves with it. The NASA period sets each planet's relative speed, and the slider scales all speeds together (at 1x, Earth takes 60 seconds to orbit once; 0x pauses). The paths are simplified as circular and coplanar.
+
 
 # Planet meashurement, scale and accuracy
 
-## All planets are to scale as per the nasa
+### All planets are to scale as per the nasa
 
 ![Nasa Planets Scale Tablular Data for reference](https://github.com/arjc/interactive-orrery/blob/main/research/nasaPlanetDistanceChart.png)
 ![Nasa Planets Tablular Data for reference](https://github.com/arjc/interactive-orrery/blob/main/research/nasaPlanetTabularData.png)
 
-## Tollerance of scale and size
+### Tollerance of scale and size
 
 Here, I am multiplying planet au with earth distance from sun, so that I can get the total distance of the planet from the sun
 Problem: I only use two decimal points so the precision is lower and room for error is more

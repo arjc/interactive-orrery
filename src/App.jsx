@@ -9,6 +9,8 @@ function App() {
   const [overlayVisibility, setOverlayVisibility] = useState(true);
   const [orbitVisibility, setOrbitVisibility] = useState(true);
   const [labelVisibility, setLabelVisibility] = useState(true);
+  const [simulationSpeed, setSimulationSpeed] = useState(1);
+  const [cameraResetKey, setCameraResetKey] = useState(0);
 
   // useEffect(() => {
   // }, [ OverlayInterface ])
@@ -21,7 +23,8 @@ function App() {
       <OrreryCanvas
         isOrbitVisible={orbitVisibility}
         isLabelVisible={labelVisibility}
-        resetCamera={() => pass} // jan 31 26 ==================================
+        simulationSpeed={simulationSpeed}
+        resetCamera={cameraResetKey} // dec 19 26
       />
       <ControlPanel
         showOverlay={() => setOverlayVisibility(true)}
@@ -30,8 +33,10 @@ function App() {
         isOrbitVisible={orbitVisibility}
         toggleLabel={() => setLabelVisibility(c => !c)}
         isLabelVisible={labelVisibility}
+        simulationSpeed={simulationSpeed}
+        setSimulationSpeed={setSimulationSpeed}
 
-        resetView={() => pass} // jan 29 26 ====================================
+        resetView={() => setCameraResetKey(key => key + 1)} // dec 19 26
       />
       <OverlayInterface
         isComponentVisible={overlayVisibility}

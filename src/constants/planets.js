@@ -1,4 +1,11 @@
-// Notes by achukuttan (feel free to read and understand the astronomical concepts)
+/*
+ *       .     .       .  *       .
+ *   .      .   CONSTANTZ     .       *
+ *  +---------------------------------+
+ *  | All constants and calculations  |
+ *  |            For SStm             |
+ *  +---------------------------------+
+ */
 
 // distance of sun's origin to earth's origin = 149.6 mil km = 1 AU (Astronomical unit)
 
@@ -26,6 +33,7 @@ export let solarPlanets = [
     name: "Mercury",
     col: "#B1B1B1", // BIBI KUTTY REFERENCE
     au: 0.387,
+    orbitalPeriodDays: 88.0,
     rau: 0.0000185,
   },
   {
@@ -33,13 +41,15 @@ export let solarPlanets = [
     name: "Venus",
     col: "#EED5B7",
     au: 0.723,
+    orbitalPeriodDays: 224.7,
     rau: 0.0000475,
   },
   {
     id: 3,
     name: "Earth",
-    col: "#FFB700",
+    col: "#0077BE",
     au: 1,
+    orbitalPeriodDays: 365.2,
     rau: 0.0000405,
   },
   {
@@ -47,6 +57,7 @@ export let solarPlanets = [
     name: "Mars",
     col: "#C1440E",
     au: 1.524,
+    orbitalPeriodDays: 687.0,
     rau: 0.0000216,
   },
   {
@@ -54,6 +65,7 @@ export let solarPlanets = [
     name: "Jupiter",
     col: "#D4A76A",
     au: 5.203,
+    orbitalPeriodDays: 4331,
     rau: 0.000464,
   },
   {
@@ -61,6 +73,7 @@ export let solarPlanets = [
     name: "Saturn",
     col: "#E8D3A4",
     au: 9.537,
+    orbitalPeriodDays: 10747,
     rau: 0.000391,
   },
   {
@@ -68,6 +81,7 @@ export let solarPlanets = [
     name: "Uranus",
     col: "#7FDBFF",
     au: 19.191,
+    orbitalPeriodDays: 30589,
     rau: 0.000168,
   },
   {
@@ -75,6 +89,7 @@ export let solarPlanets = [
     name: "Neptune",
     col: "#0054A6",
     au: 30.068,
+    orbitalPeriodDays: 59800,
     rau: 0.000165,
   },
 ];
