@@ -10,7 +10,7 @@ function RenderRadialRadialPath({ rad, col = "#fff" }) {
         const theta = (i / nLineSegments) * Math.PI * 2
         points.push([Math.cos(theta) * rad, 0, Math.sin(theta) * rad])
     }
-    return <Line points={points} color={col} lineWidth={0.25} transparent opacity={1} />
+    return <Line points={points} color={col} lineWidth={0.5} transparent opacity={0.25} />
 }
 
 function OrbitingPlanet({ planet, isOrbitVisible, isLabelVisible, simulationSpeed }) {

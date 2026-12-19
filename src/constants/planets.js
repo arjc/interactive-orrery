@@ -27,7 +27,7 @@
 // 149,600,000 * au = planet distance
 // 149,600,000 * rau = planet radius
 
-export let solarPlanets = [
+export const solarPlanets = [
   {
     id: 1,
     name: "Mercury",
@@ -93,6 +93,8 @@ export let solarPlanets = [
     rau: 0.000165,
   },
 ];
+
+
 
 // <PlanetPath rad={3.9} col={'#ff0'} />
 // {/* Mercury */}
