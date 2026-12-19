@@ -21,7 +21,8 @@
 // since error is modulus of [(meashured - correct ) / correct] * 100
 // total tolarance of mercury will be = +- 0.77%
 
-// similarly, if we take the average of all planets we get +- 0.22% to be the tolerance of this method, which is to be noted for accurate scale...
+// similarly, if we take the average of all planets we get +- 0.22% to be the 
+// tolerance of this method, which is to be noted for accurate scale...
 // =========
 
 // 149,600,000 * au = planet distance

@@ -17,21 +17,27 @@ const ControlPanel = ({ showOverlay, toggleOrbit, isOrbitVisible, toggleLabel, i
                 <div className="flex flex-col">
                     <div className="w-30 md:w-50 flex items-center justify-evenly" onClick={toggleLabel}>
                         <label className={`${isLabelVisible && 'active'} indicator`}></label>
-                        <span className={`${isLabelVisible && 'opacity-50 invert'} button button-indicator button-sm w-30`}>
+                        <span className={`button button-indicator button-sm w-30`}>
                             Label
                         </span>
                     </div>
                     <div className="w-30 md:w-50 flex items-center justify-evenly" onClick={toggleOrbit}>
                         <label className={`${isOrbitVisible && 'active'} indicator`}></label>
-                        <span className={`${isOrbitVisible && 'opacity-50 invert'} button button-indicator button-sm w-30`}>
+                        <span className={`button button-indicator button-sm w-30`}>
                             Orbits
                         </span>
                     </div>
                 </div>
 
                 <div className="flex flex-col gap-1 border p-3 w-40 text-sm">
-                    <div className="leading-[0.8em]">
-                        Simulation Speed: {simulationSpeed.toFixed(1)}x
+                    <div>
+                        Sim {
+                            simulationSpeed <= 0
+                            ? "Paused"
+                            : simulationSpeed >= 10
+                                ? "Speed: MAX"
+                                : `Speed: ${simulationSpeed.toFixed(1)}x*`
+                        } 
                     </div>
                     <input
                         type="range"
@@ -47,6 +53,9 @@ const ControlPanel = ({ showOverlay, toggleOrbit, isOrbitVisible, toggleLabel, i
             </div>
             <span className="font-mono opacity-75 md:hidden ">Drag to move around the canvas using your fingers to pan. Use two fingers to zoom or move.</span>
             <span className="hidden font-mono opacity-75 md:flex max-w-60 text-center">Drag the screen using LM to pan. <br /> Use Ctrl + LM to move.<br />  Use Scroll Wheel or two fingers to zoom.</span>
+            <span className="opacity-50 text-xs">
+                { (simulationSpeed == 0) ? "Thy planet shall never revolve" : `*${(60  / simulationSpeed).toFixed(0)} sec = 1 earth orbit`}
+            </span>
         </div>
     )
 }
